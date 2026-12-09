@@ -57,6 +57,22 @@ Settings → Developer → Edit Config):
 }
 ```
 
+### Conector remoto (claude.ai, Claude Duet e outros)
+
+O mesmo servidor roda por HTTP (transporte Streamable HTTP), para ser
+adicionado como conector remoto pelo endereço:
+
+```bash
+npm run start:http        # escuta em http://0.0.0.0:8080/mcp
+```
+
+- `POST /mcp`: o endpoint MCP (modo sem sessão).
+- `GET /health`: verificação de saúde, sempre sem chave.
+
+Para publicar, há um `Dockerfile` pronto (porta em `$PORT`, padrão 8080),
+que serve para Cloud Run, Render e similares. Depois, no cliente, adicione um
+conector personalizado com a URL `https://<seu-host>/mcp`.
+
 ## Como usar
 
 Peça ao modelo normalmente, por exemplo: *"Argus, chama a galera de
@@ -73,6 +89,9 @@ prompts.
 | `ARGUS_SOURCE_URL` | raw de `Governan-a-e-xdrs/main/.seeds` | Outra fonte, ex.: outro branch |
 | `ARGUS_SEEDS_DIR` | não definido | Lê `ARGUS.md` e seeds de uma pasta local (offline ou testes) |
 | `ARGUS_CACHE_TTL_MS` | `600000` | Por quanto tempo reutilizar o que foi baixado |
+| `PORT` | `8080` | Porta do modo HTTP |
+| `HOST` | `0.0.0.0` | Interface do modo HTTP |
+| `ARGUS_ACCESS_KEY` | não definido | Se definida, o `/mcp` do modo HTTP exige essa chave, como `Authorization: Bearer <chave>` ou `?key=<chave>` na URL |
 
 Atrás de um proxy corporativo, rode o Node com `NODE_USE_ENV_PROXY=1` para ele
 respeitar `HTTPS_PROXY`.
@@ -84,4 +103,5 @@ npm test
 ```
 
 Os testes usam seeds fictícias em `test/fixtures/` (não uma cópia das seeds
-reais) e incluem um cliente MCP de verdade falando com o servidor via stdio.
+reais) e incluem um cliente MCP de verdade falando com o servidor via stdio e via
+HTTP.

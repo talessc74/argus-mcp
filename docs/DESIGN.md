@@ -1,6 +1,7 @@
 # Design: ARGUS e as seeds como servidor MCP
 
-Status: proposta implementada na v0.1.0 deste repositório.
+Status: proposta implementada na v0.1.0 deste repositório; transporte HTTP
+acrescentado depois (seção "Transporte HTTP remoto").
 
 ## Problema
 
@@ -75,11 +76,35 @@ parcial.
   `xdrs-core` e de acesso de escrita ao projeto do usuário.
 - Escolha automática de equipe pelo servidor: hoje o modelo escolhe pela
   tabela da Seção II, que o prompt `argus` entrega.
-- Transporte HTTP remoto. A v0.1 é stdio, local.
 
 ## Próximos passos possíveis
 
 1. Publicar no npm (ou como pacote do GitHub) para instalar com uma linha.
-2. Transporte Streamable HTTP para usar como conector remoto no claude.ai.
-3. Tool `route` que aplica a tabela da Seção II a partir de palavras-chave,
+2. Tool `route` que aplica a tabela da Seção II a partir de palavras-chave,
    se o modelo errar a convocação com frequência.
+
+## Transporte HTTP remoto
+
+Clientes web (claude.ai, Claude Duet) só aceitam conectores com endereço na
+internet, então o servidor ganhou um segundo ponto de entrada,
+`src/http.js`, com o transporte Streamable HTTP. O stdio continua igual.
+
+- **Mesmo servidor.** `src/http-server.js` usa o mesmo `createServer` de
+  `src/server.js`: tools, resources e prompts não mudam de um transporte para
+  o outro.
+- **Sem sessão (stateless).** Cada `POST /mcp` cria um servidor MCP e um
+  transporte novos, que compartilham a mesma `SeedSource` e o cache dela.
+  Nenhuma tool guarda estado entre chamadas, então sessão não traria nada e
+  impediria escalar para zero ou rodar mais de uma réplica. `GET` e `DELETE`
+  em `/mcp` respondem 405.
+- **Sem dependência nova.** O servidor HTTP é o `node:http`; o transporte vem
+  do próprio SDK.
+- **Acesso.** O conteúdo servido (protocolo e seeds) já é público na fonte e
+  todas as tools são só leitura, então o padrão é aberto. Para fechar,
+  `ARGUS_ACCESS_KEY` exige uma chave como Bearer ou `?key=`. A forma `?key=`
+  existe porque nem todo cliente web deixa configurar cabeçalhos num conector
+  personalizado. OAuth fica de fora até haver conteúdo privado.
+- **Hospedagem.** O `Dockerfile` serve em `$PORT`, o contrato do Cloud Run e
+  do Render. Escalar para zero é aceitável: o cache das seeds é só uma
+  otimização, e a primeira chamada depois de ociosa apenas baixa de novo.
+

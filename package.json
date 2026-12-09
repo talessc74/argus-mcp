@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "description": "Servidor MCP do ARGUS e suas seeds de governança, buscadas ao vivo de argus-xdrs-governance",
   "type": "module",
-  "bin": { "argus-mcp": "src/index.js" },
+  "bin": { "argus-mcp": "src/index.js", "argus-mcp-http": "src/http.js" },
   "main": "src/server.js",
   "files": ["src"],
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node src/index.js",
+    "start:http": "node src/http.js",
     "test": "node --test"
   },
   "license": "UNLICENSED",
