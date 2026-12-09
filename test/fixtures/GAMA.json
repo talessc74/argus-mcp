@@ -1,0 +1,7 @@
+{
+  "seed_id": "GAMA",
+  "kernel_logic": "Kernel de GAMA.",
+  "decision_gates": [],
+  "vocabulary_filter": { "mandatory": [], "prohibited": ["gambiarra GAMA"] },
+  "semantic_anchor": "Âncora de GAMA."
+}
