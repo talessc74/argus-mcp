@@ -53,8 +53,7 @@ Settings → Developer → Edit Config):
 }
 ```
 
-O `-y` é necessário: sem ele o `npx` pede confirmação no terminal e o
-cliente MCP fica esperando.
+O `-y` faz o `npx` instalar sem parar para pedir confirmação.
 
 ### A partir de um clone (para desenvolver)
 
