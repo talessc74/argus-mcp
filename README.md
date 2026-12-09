@@ -28,17 +28,13 @@ O porquê de cada escolha está em [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Instalação
 
-Requer Node.js 18 ou mais novo.
-
-```bash
-git clone https://github.com/talessc74/argus-mcp.git ~/argus-mcp
-cd ~/argus-mcp && npm ci
-```
+Requer Node.js 18 ou mais novo e `git`. Não precisa clonar nada: o `npx`
+baixa o servidor direto do GitHub e roda.
 
 ### Claude Code
 
 ```bash
-claude mcp add argus --scope user -- node ~/argus-mcp/src/index.js
+claude mcp add argus --scope user -- npx -y github:talessc74/argus-mcp
 ```
 
 ### Claude Desktop, Cursor e outros
@@ -50,11 +46,22 @@ Settings → Developer → Edit Config):
 {
   "mcpServers": {
     "argus": {
-      "command": "node",
-      "args": ["/caminho/absoluto/para/argus-mcp/src/index.js"]
+      "command": "npx",
+      "args": ["-y", "github:talessc74/argus-mcp"]
     }
   }
 }
+```
+
+O `-y` é necessário: sem ele o `npx` pede confirmação no terminal e o
+cliente MCP fica esperando.
+
+### A partir de um clone (para desenvolver)
+
+```bash
+git clone https://github.com/talessc74/argus-mcp.git ~/argus-mcp
+cd ~/argus-mcp && npm ci
+claude mcp add argus --scope user -- node ~/argus-mcp/src/index.js
 ```
 
 ## Como usar
