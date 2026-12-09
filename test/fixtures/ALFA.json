@@ -1,0 +1,7 @@
+{
+  "seed_id": "ALFA",
+  "kernel_logic": "Kernel de ALFA.",
+  "decision_gates": [],
+  "vocabulary_filter": { "mandatory": [], "prohibited": ["gambiarra ALFA"] },
+  "semantic_anchor": "Âncora de ALFA."
+}

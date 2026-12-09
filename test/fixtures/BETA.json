@@ -1,0 +1,7 @@
+{
+  "seed_id": "BETA",
+  "kernel_logic": "Kernel de BETA.",
+  "decision_gates": [],
+  "vocabulary_filter": { "mandatory": [], "prohibited": ["gambiarra BETA"] },
+  "semantic_anchor": "Âncora de BETA."
+}
